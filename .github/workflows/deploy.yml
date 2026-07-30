@@ -51,6 +51,13 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Inspect build output
+        run: |
+          echo "Working directory: $(pwd)"
+          echo "Listing dist files:" 
+          ls -laR dist || true
+        shell: bash
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
