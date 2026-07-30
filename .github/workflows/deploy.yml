@@ -3,21 +3,19 @@ name: Deploy frontend to GitHub Pages
 on:
   push:
     branches: [main]
-    paths:
-      - 'outputs/edumatch/**'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: github-pages
+  cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -31,7 +29,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
+          cache: npm
           cache-dependency-path: outputs/edumatch/package-lock.json
 
       - name: Install dependencies
@@ -40,17 +38,32 @@ jobs:
       - name: Build frontend
         run: npm run build
         env:
+          GITHUB_ACTIONS: true
+          GITHUB_REPOSITORY: ${{ github.repository }}
           VITE_API_BASE: https://edumatch-zufb.onrender.com
+
+      - name: Add GitHub Pages marker
+        run: touch dist/.nojekyll
 
       - name: Copy 404.html for SPA routing
         run: cp dist/index.html dist/404.html
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: outputs/edumatch/dist
-          publish_branch: gh-pages
-          user_name: github-actions
-          user_email: github-actions@github.com
-          commit_message: 'Deploy frontend to GitHub Pages [skip ci]'
+          path: outputs/edumatch/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
