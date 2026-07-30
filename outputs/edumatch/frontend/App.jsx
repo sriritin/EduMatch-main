@@ -17,16 +17,29 @@ import { CollegesPage, DiscoverPage, HomePage, MentorPage, NotFoundPage,  Platfo
 } from './pages/pages';
 import { api } from './lib/api';
 
-const BASE = import.meta.env.BASE_URL; // '/EduMatch/' — set by vite.config.js
-const BASE_REGEX = new RegExp(`^${BASE}`);
+const rawBase = import.meta.env.BASE_URL || '/';
+let BASE = rawBase;
+// If Vite was built with a relative base ('./'), compute the actual runtime base
+// from the current location (handles GitHub Pages repo URLs like /<user>/<repo>/).
+if (rawBase === './') {
+  const segments = window.location.pathname.split('/').filter(Boolean);
+  if (segments.length >= 2) {
+    BASE = `/${segments[0]}/${segments[1]}/`;
+  } else {
+    BASE = '/';
+  }
+}
+// Escape BASE for use in RegExp
+const BASE_REGEX = new RegExp(`^${BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
 
 function stripBase(url) {
   const s = url.replace(BASE_REGEX, '');
-  return '/' + s || '/';
+  return s ? (s.startsWith('/') ? s : '/' + s) : '/';
 }
 
 function fullUrl(rel) {
-  return BASE.replace(/\/$/, '') + rel;
+  if (BASE === '/') return rel;
+  return (BASE.replace(/\/$/, '') || '') + rel;
 }
 
 function App(){
