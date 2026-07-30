@@ -1179,3 +1179,480 @@
   }
 }
 
+/* ================================================================
+   COMPREHENSIVE MOBILE FIXES
+   ================================================================ */
+
+/* --- Mobile Nav Auth Section --- */
+.mobile-nav-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 8px 0;
+}
+.mobile-nav-auth {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+.mobile-nav-user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+.mobile-nav-link.active {
+  color: #fff;
+  background: rgba(144, 124, 255, 0.08);
+}
+
+/* --- Auth Modal Mobile Fix --- */
+@media(max-width: 680px) {
+  .auth-modal {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    max-height: 92vh;
+    overflow-y: auto;
+    width: 100%;
+    border-radius: 20px;
+  }
+  .auth-art {
+    display: none; /* hide decorative art panel on small screens */
+  }
+  .auth-form {
+    padding: 36px 24px;
+    justify-content: flex-start;
+  }
+  .auth-art h2 {
+    font-size: 36px;
+    margin-top: 50px;
+  }
+  .auth-close {
+    z-index: 10;
+  }
+}
+@media(max-width: 480px) {
+  .auth-form {
+    padding: 28px 18px;
+  }
+}
+
+/* --- Hero Section Mobile Fixes --- */
+@media(max-width: 680px) {
+  .hero {
+    padding-top: 110px;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+  .hero h1 {
+    font-size: 40px;
+  }
+  .hero-copy {
+    width: 100%;
+    text-align: center;
+  }
+  .hero-copy > p {
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 15px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .hero-actions .button {
+    justify-content: center;
+  }
+  .proof {
+    justify-content: center;
+  }
+  .hero-product {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: calc(100% - 0px);
+    height: auto;
+    min-height: 440px;
+    margin: 40px 0 0;
+    padding: 18px;
+    border-radius: 16px;
+  }
+  .metrics {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    border-top: 1px solid var(--line);
+    padding: 24px 0;
+    margin-top: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    text-align: center;
+  }
+  .metrics div {
+    flex-direction: column;
+    align-items: center;
+    padding: 0 8px;
+    border-right: 1px solid var(--line);
+  }
+  .metrics div:last-child {
+    border-right: none;
+  }
+  .metrics strong {
+    font-size: 22px;
+  }
+  .radar {
+    height: 260px;
+  }
+  .float-chip {
+    display: none;
+  }
+}
+
+@media(max-width: 400px) {
+  .hero h1 {
+    font-size: 34px;
+  }
+  .metrics {
+    grid-template-columns: 1fr;
+    text-align: left;
+    gap: 12px;
+  }
+  .metrics div {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+  }
+  .metrics div:last-child {
+    border-bottom: none;
+  }
+}
+
+/* --- Page Hub / Home Grid Mobile --- */
+@media(max-width: 680px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .page-grid button {
+    min-height: 130px;
+    padding: 20px;
+    border-radius: 14px;
+  }
+  .page-grid span {
+    font-size: 20px;
+  }
+  .page-hub h2 {
+    font-size: 38px;
+  }
+  .page-hub {
+    padding-top: 60px;
+  }
+}
+
+/* --- CTA Section Mobile --- */
+@media(max-width: 680px) {
+  .cta h2 {
+    font-size: 38px !important;
+  }
+  .cta {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+  .cta p {
+    font-size: 15px;
+  }
+  .cta .button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* --- Section Title Mobile --- */
+@media(max-width: 480px) {
+  .section-title h2,
+  .match h2,
+  .future h2,
+  .mentor h2,
+  .day h2 {
+    font-size: 32px !important;
+  }
+  .section {
+    padding: 70px 18px;
+  }
+}
+
+/* --- Match Section Mobile --- */
+@media(max-width: 480px) {
+  .score-wrap {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .big-score {
+    margin: 0 auto;
+    width: 130px;
+    height: 130px;
+  }
+  .big-score strong {
+    font-size: 30px;
+  }
+  .match-card {
+    padding: 20px 16px;
+  }
+  .match-top {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rec-grid {
+    grid-template-columns: 1fr;
+  }
+  .rec-grid .wide {
+    grid-column: auto;
+  }
+}
+
+/* --- Features Bento Mobile --- */
+@media(max-width: 480px) {
+  .bento {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+  .feature-card {
+    min-height: 220px;
+  }
+  .feature-wide {
+    grid-column: auto;
+  }
+  .card-visual.bars {
+    display: none;
+  }
+}
+
+/* --- College Section Mobile --- */
+@media(max-width: 480px) {
+  .college-grid {
+    grid-template-columns: 1fr;
+  }
+  .college-card {
+    padding: 20px;
+  }
+  .score-circle {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* --- Timeline (Future) Mobile --- */
+@media(max-width: 680px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-left: 12px;
+  }
+  .timeline:before {
+    width: 1px;
+    height: auto;
+    top: 0;
+    bottom: 0;
+    left: 6px;
+  }
+  .timeline-item {
+    padding-left: 36px;
+    padding-right: 0;
+  }
+  .timeline-item .dot {
+    position: absolute;
+    left: 0;
+  }
+  .future {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .future h2 {
+    font-size: 34px !important;
+  }
+  .timeline {
+    margin-top: 50px;
+  }
+}
+
+/* --- Day-in-Life Mobile --- */
+@media(max-width: 480px) {
+  .day-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+    gap: 10px;
+  }
+  .day-card {
+    position: relative !important;
+    inset: auto !important;
+    width: auto !important;
+    transform: none !important;
+    min-height: 110px;
+  }
+  .d4 {
+    grid-column: auto;
+  }
+}
+
+/* --- Mentor / Chat Mobile --- */
+@media(max-width: 680px) {
+  .chat {
+    padding: 14px 12px;
+    border-radius: 16px;
+  }
+  .chat-head {
+    padding-bottom: 14px;
+  }
+  .messages {
+    height: 300px;
+    padding: 18px 8px;
+  }
+  .msg {
+    font-size: 12px;
+    padding: 11px 13px;
+  }
+  .chat-input {
+    height: 50px;
+    padding: 0 6px 0 14px;
+  }
+}
+
+/* --- Profile / Discover Form Mobile --- */
+@media(max-width: 480px) {
+  .career-list button {
+    grid-template-columns: 36px 1fr 28px;
+    padding: 14px 0;
+    min-height: 90px;
+  }
+  .career-list button b {
+    font-size: 18px;
+  }
+  .interest-analyzer {
+    padding: 14px;
+  }
+  .interest-head h3 {
+    font-size: 18px;
+  }
+  .custom-goal-box > div {
+    grid-template-columns: 1fr;
+  }
+  .custom-goal-box button {
+    width: 100%;
+    justify-content: center;
+    padding: 13px;
+  }
+}
+
+/* --- Page Hero Mobile --- */
+@media(max-width: 680px) {
+  .page-hero h1 {
+    font-size: 38px;
+  }
+  .page-hero {
+    padding-top: 60px;
+    padding-bottom: 30px;
+  }
+  .route-page {
+    padding-top: 78px;
+  }
+}
+@media(max-width: 480px) {
+  .page-hero h1 {
+    font-size: 30px;
+  }
+}
+
+/* --- Career Section Mobile --- */
+@media(max-width: 680px) {
+  .career-section {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+/* --- Mentor Section Mobile --- */
+@media(max-width: 680px) {
+  .mentor {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .mentor h2 {
+    font-size: 34px !important;
+  }
+}
+
+/* --- Nav Mobile Padding Fix --- */
+@media(max-width: 400px) {
+  nav {
+    padding: 0 14px;
+  }
+  .logo {
+    font-size: 15px;
+  }
+  .logo-mark {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* --- Chance Calculator Mobile --- */
+@media(max-width: 680px) {
+  .question-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .question-card {
+    min-height: auto;
+  }
+}
+
+/* --- Dashboard Mobile --- */
+@media(max-width: 680px) {
+  .locked-card {
+    padding: 28px 20px;
+  }
+  .locked-card h3 {
+    font-size: 22px;
+  }
+  .locked-card .action-buttons {
+    flex-direction: column;
+  }
+  .locked-card .action-buttons button {
+    width: 100%;
+    justify-content: center;
+  }
+  .setup-header h2 {
+    font-size: 28px;
+  }
+}
+
+/* --- Exam Row Mobile --- */
+@media(max-width: 480px) {
+  .selected-exam-row {
+    grid-template-columns: 1fr 36px;
+    gap: 8px;
+  }
+  .selected-exam-row > div {
+    grid-column: 1;
+  }
+  .selected-exam-row > select,
+  .selected-exam-row > input {
+    grid-column: 1 / -1;
+  }
+  .selected-exam-row > button {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* --- General overflow guard --- */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}

@@ -46,8 +46,23 @@ export function Navbar({menu,setMenu,navigate,path,user,onAuth,onLogout}){
             to === 'contact' ? (
               <a key={to} href="mailto:edumatch8@gmail.com" className="mobile-nav-link">{label}</a>
             ) : (
-              <RouteLink key={to} to={to} navigate={(next)=>{setMenu(false);navigate(next)}} className="mobile-nav-link">{label}</RouteLink>
+              <RouteLink key={to} to={to} navigate={(next)=>{setMenu(false);navigate(next)}} className={`mobile-nav-link${path===to?' active':''}`}>{label}</RouteLink>
             )
+          )}
+          <div className="mobile-nav-divider"/>
+          {user ? (
+            <div className="mobile-nav-user">
+              <div className="user-chip">
+                <span>{user.name?.slice(0,1)?.toUpperCase() || 'U'}</span>
+                <b>{user.name}</b>
+              </div>
+              <button className="button button-sm ghost" onClick={()=>{setMenu(false);onLogout();}}>Logout</button>
+            </div>
+          ) : (
+            <div className="mobile-nav-auth">
+              <button className="button ghost" style={{width:'100%'}} onClick={()=>{setMenu(false);onAuth('login');}}>Sign In</button>
+              <button className="button" style={{width:'100%'}} onClick={()=>{setMenu(false);onAuth('register');}}>Register <ArrowRight size={14}/></button>
+            </div>
           )}
         </motion.div>}
       </AnimatePresence>
